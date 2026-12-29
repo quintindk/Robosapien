@@ -6,7 +6,17 @@
 - Onshape Document URL: https://cad.onshape.com/documents/94f3f5221a9bf8c89b74fa8d/w/34b4fdd4b39ee93d6a03237c/e/c07f1b72be769ef00edefe6f
   - Document ID (`did`): `94f3f5221a9bf8c89b74fa8d`
   - Workspace ID (`wid`): `34b4fdd4b39ee93d6a03237c`
-  - Initial Element ID (`eid`): `c07f1b72be769ef00edefe6f`
+  - Initial Part Studio (`eid`): `c07f1b72be769ef00edefe6f`
+  - Feature Studio **`Robosapien A53 Chest Cradle`** (`eid`): `dddfdeb77d3088bfaed0d49f` (mirrored in [`robosapien_a53_cradle.fs`](robosapien_a53_cradle.fs))
+
+## Architecture Evolution: Headless + 3D-Printed Replacement Front Shell
+
+Instead of strapping a cradle outside the stock curved chest shell, removing the stock head (which only houses the IR receiver we are bypassing) and replacing or recessing the front torso panel gives major mechanical wins:
+
+- **Lower, tighter centre of gravity**: Drops dead mass from the top of the robot and recesses the `189 g` Galaxy A53 closer to the torso's vertical axis, reducing forward pitch torque during walking.
+- **Zero head-collar vertical conflict**: Removes the `159.6 mm` collar-to-waist squeeze and lets the USB-C charging cable route straight inside the torso cavity.
+- **Cleaner `IR-OUT` tap**: Unplugging the stock head IR sensor eliminates any line contention with the ESP32-C3 SuperMini.
+- **Non-negotiable teardown check first**: The stock front torso clamshell may clamp the shoulder gearboxes, waist motor mount, and rear-shell screw bosses. Open the back shell and caliper-measure every structural boss and shoulder saddle before designing the full bolt-on replacement shell.
 
 ## Document Tab Structure (Create Inside One Onshape Document)
 
