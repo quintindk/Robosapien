@@ -40,13 +40,14 @@ December festive stock is thin on compact ESP32-C3/S3 boards across Micro Roboti
 
 | Category | Item | Notes | Status |
 |---|---|---|---|
-| Bridge MCU | ESP32-C3 SuperMini / ESP32-S3 Mini (or ESP32-S bench board) | Avoid ESP8266 (no BLE) | To order |
-| Wire-tap protection | `1 kΩ` 1/4 W resistor + Dupont / JST lead | Series protection on `IR-OUT` | To order |
+| Bridge MCU | `2×` ESP32-C3 SuperMini (`S5347`, USB-C, BLE 5.0) | ElectronicsFG order | Ordered (2026-12-29) |
+| Wire-tap protection | 600-pc 1/4 W Resistor Kit (`1 kΩ`, `100 kΩ`, `47 kΩ`, `20 kΩ`) + 120-pc Dupont Jumpers | PiShop order, series protection on `IR-OUT` + ADC divider | Ordered (2026-12-29) |
+| Bench tools | 150 mm Digital Vernier Caliper, LCD Multimeter (needs 9 V cell), 60 W Soldering Kit (`H0457`), Velleman `VS210` `600×500 mm` ESD Mat | PiShop + ElectronicsFG orders | Ordered (2026-12-29) |
 | Brain | Samsung Galaxy A53 5G (verify exact model in Settings) | `159.6 × 74.8 × 8.1 mm`, `189 g`, USB-C, BLE 5.1, no Qi | On hand |
 | Phone charge cable | Short right-angle USB-C cable | Size after chest dummy clearance test | Pending Phase 2/3 |
 | Power pack | 2S LiFePO4 or 2S Li-ion (18650/21700) + 2S BMS (or verified UPS pack) | Evaluate photographed `~112 × 70 mm` black pack label/specs first; preserve foot ballast mass | Pending bench tests |
 | Voltage regulation | `6.0 V / 5 A` buck (if 2S Li-ion) + `5.0 V / 3 A` buck (phone + ESP32) | Synchronous high-efficiency bucks | Pending power choice |
-| Telemetry | `100 kΩ / 47 kΩ` (or `20 kΩ`) divider + `100 nF` filter cap | Keeps pack voltage safely below ESP32 ADC ceiling | Pending power choice |
+| Telemetry | `100 kΩ / 47 kΩ` (or `20 kΩ`) divider + `100 nF` filter cap | Resistors ordered (`100 nF` cap still needed) | Partial (resistors ordered) |
 | Docking contacts | Brass/copper dock plates + spring pogo/brush contacts + Schottky/MOSFET protection | Isolated left (`+`) and right (`-`) foot contacts | Phase 4 |
 
 ## Detailed Guides
