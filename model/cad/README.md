@@ -3,7 +3,10 @@
 **Primary CAD tool**: **Onshape (Free Plan)** — cloud-native parametric CAD running directly in Brave on Linux. Every document on the Free Plan is public, which matches this public open-source repository.
 
 - Sign up / sign in: https://www.onshape.com/en/sign-up / https://cad.onshape.com/signin
-- Onshape Document URL: `[TBD — paste link here once created]`
+- Onshape Document URL: https://cad.onshape.com/documents/94f3f5221a9bf8c89b74fa8d/w/34b4fdd4b39ee93d6a03237c/e/c07f1b72be769ef00edefe6f
+  - Document ID (`did`): `94f3f5221a9bf8c89b74fa8d`
+  - Workspace ID (`wid`): `34b4fdd4b39ee93d6a03237c`
+  - Initial Element ID (`eid`): `c07f1b72be769ef00edefe6f`
 
 ## Document Tab Structure (Create Inside One Onshape Document)
 
