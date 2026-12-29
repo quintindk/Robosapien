@@ -8,6 +8,7 @@
   - Workspace ID (`wid`): `34b4fdd4b39ee93d6a03237c`
   - Initial Part Studio (`eid`): `c07f1b72be769ef00edefe6f`
   - Feature Studio **`Robosapien A53 Chest Cradle`** (`eid`): `dddfdeb77d3088bfaed0d49f` (mirrored in [`robosapien_a53_cradle.fs`](robosapien_a53_cradle.fs))
+  - Feature Studio **`Robosapien v1 Chassis Rig`** (`eid`): `8c8b5d4af47b952750b41654` (mirrored in [`robosapien_chassis_rig.fs`](robosapien_chassis_rig.fs)) — full-body parametric kinematic keep-out rig (torso, waist, pelvis, legs, feet with internal `2× D-cell` ballast bay envelopes, articulated shoulders/arms with live raise & inward-sweep angles, optional ghost head, and floor slab)
 
 ## Architecture Decision: Headless + 3D-Printed Portrait Screen-Forward Front Shell
 
