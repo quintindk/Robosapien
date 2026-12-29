@@ -1,0 +1,81 @@
+{
+  "$comment": "Canonical parameter sheet for Onshape Variable Studio (00_Variables). Update [PHOTO_EST] and [TBD] values with [BENCH] digital caliper measurements before printing final cradles.",
+  "units": "mm",
+  "variables": {
+    "phone_h": {
+      "value": 159.6,
+      "provenance": "REF",
+      "notes": "Samsung Galaxy A53 5G (SM-A536x) height; verify model code & case before final print"
+    },
+    "phone_w": {
+      "value": 74.8,
+      "provenance": "REF",
+      "notes": "Samsung Galaxy A53 5G width"
+    },
+    "phone_t": {
+      "value": 8.1,
+      "provenance": "REF",
+      "notes": "Body thickness excluding rear camera island"
+    },
+    "phone_cam_bump_t": {
+      "value": 2.2,
+      "provenance": "TBD",
+      "notes": "Placeholder rear camera island protrusion; measure with calipers"
+    },
+    "phone_corner_r": {
+      "value": 8.5,
+      "provenance": "TBD",
+      "notes": "Placeholder outer corner radius; measure with radius gauge or calipers"
+    },
+    "usbc_plug_protrusion": {
+      "value": 16.0,
+      "provenance": "TBD",
+      "notes": "Right-angle USB-C plug + minimum cable bend clearance below phone bottom edge"
+    },
+    "esp32_c3_len": {
+      "value": 22.5,
+      "provenance": "REF",
+      "notes": "ESP32-C3 SuperMini PCB length (ElectronicsFG S5347)"
+    },
+    "esp32_c3_wid": {
+      "value": 18.0,
+      "provenance": "REF",
+      "notes": "ESP32-C3 SuperMini PCB width"
+    },
+    "esp32_c3_thk": {
+      "value": 6.0,
+      "provenance": "TBD",
+      "notes": "PCB + USB-C receptacle + soldered pin header height envelope"
+    },
+    "chest_free_w": {
+      "value": 140.0,
+      "provenance": "PHOTO_EST",
+      "notes": "Provisional yellow chest width near arm-wire exits; verify with arm-sweep video + calipers"
+    },
+    "chest_collar_to_waist_h": {
+      "value": 150.0,
+      "provenance": "TBD",
+      "notes": "Placeholder vertical span between head collar and moving waist joint; measure first"
+    },
+    "foot_outer_len": {
+      "value": 168.0,
+      "provenance": "PHOTO_EST",
+      "notes": "Provisional outer foot shell length from 073452; NOT interior battery bay length"
+    },
+    "cradle_clear_xy": {
+      "value": 0.4,
+      "provenance": "BENCH",
+      "notes": "Per-side FDM print clearance for snug phone slip-fit (tune after test coupon)"
+    },
+    "cradle_wall": {
+      "value": 2.8,
+      "provenance": "BENCH",
+      "notes": "Minimum structural wall thickness for PETG/PLA chest cradle"
+    },
+    "cradle_lip": {
+      "value": 2.2,
+      "provenance": "BENCH",
+      "notes": "Front retaining lip overhang keeping phone from pitching forward while walking"
+    }
+  }
+}

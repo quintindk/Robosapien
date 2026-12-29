@@ -6,8 +6,8 @@ Mechanical reference assets, scans, and parametric CAD for modifying the WowWee 
 
 - `reference/`: Third-party reference STLs/meshes downloaded for visual or dimensional comparison (keep attribution and licence notes alongside any file).
 - `scans/`: Raw or decimated photogrammetry / 3D scan meshes of the unboxed robot (raw bulky dumps are gitignored; commit cleaned low-poly reference meshes if needed).
-- `cad/`: Parametric CAD source files (FreeCAD `.FCStd`, OpenSCAD `.scad`, Fusion `.f3d`, `.step`).
-- `exports/`: Ready-to-slice `.stl` / `.3mf` / `.step` print exports.
+- `cad/`: Onshape Free workflow, canonical Variable Studio parameters (`variables.json`), and exported neutral `.step` snapshots. See [cad/README.md](cad/README.md).
+- `exports/`: Ready-to-slice `.3mf` / `.stl` print exports from Onshape.
 - `measurements.md`: Ground-truth caliper dimensions and mass budget from the physical robot.
 
 ## Existing Public Robosapien 3D Models (Surveyed 2026-12-29)
