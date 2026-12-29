@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "robot": "WowWee Robosapien v1",
+  "source": "AiboHack RoboSapien IR Codes (mirrored at https://markcra.com/robot/ir_codes.php)",
+  "timing": {
+    "carrier_hz": 39200,
+    "clock_hz": 1200,
+    "cycle_us": 833,
+    "idle_level": 1,
+    "start_low_cycles": 8,
+    "bit_0": {
+      "high_cycles": 1,
+      "low_cycles": 1
+    },
+    "bit_1": {
+      "high_cycles": 4,
+      "low_cycles": 1
+    },
+    "bit_order": "msb_first",
+    "bits": 8,
+    "valid_range": {
+      "min": "0x80",
+      "max": "0xFF"
+    }
+  },
+  "commands": {
+    "MOVE_TurnRight": {
+      "code": "0x80",
+      "category": "movement",
+      "shift": "none",
+      "description": "Turn right"
+    },
+    "MOVE_RightArmUp": {
+      "code": "0x81",
+      "category": "movement",
+      "shift": "none",
+      "description": "Right arm up"
+    },
+    "MOVE_RightArmOut": {
+      "code": "0x82",
+      "category": "movement",
+      "shift": "none",
+      "description": "Right arm out"
+    },
+    "MOVE_TiltBodyRight": {
+      "code": "0x83",
+      "category": "movement",
+      "shift": "none",
+      "description": "Tilt body right"
+    },
+    "MOVE_RightArmDown": {
+      "code": "0x84",
+      "category": "movement",
+      "shift": "none",
+      "description": "Right arm down"
+    },
+    "MOVE_RightArmIn": {
+      "code": "0x85",
+      "category": "movement",
+      "shift": "none",
+      "description": "Right arm in"
+    },
+    "MOVE_WalkForward": {
+      "code": "0x86",
+      "category": "movement",
+      "shift": "none",
+      "description": "Walk forward"
+    },
+    "MOVE_WalkBackward": {
+      "code": "0x87",
+      "category": "movement",
+      "shift": "none",
+      "description": "Walk backward"
+    },
+    "MOVE_TurnLeft": {
+      "code": "0x88",
+      "category": "movement",
+      "shift": "none",
+      "description": "Turn left"
+    },
+    "MOVE_LeftArmUp": {
+      "code": "0x89",
+      "category": "movement",
+      "shift": "none",
+      "description": "Left arm up"
+    },
+    "MOVE_LeftArmOut": {
+      "code": "0x8A",
+      "category": "movement",
+      "shift": "none",
+      "description": "Left arm out"
+    },
+    "MOVE_TiltBodyLeft": {
+      "code": "0x8B",
+      "category": "movement",
+      "shift": "none",
+      "description": "Tilt body left"
+    },
+    "MOVE_LeftArmDown": {
+      "code": "0x8C",
+      "category": "movement",
+      "shift": "none",
+      "description": "Left arm down"
+    },
+    "MOVE_LeftArmIn": {
+      "code": "0x8D",
+      "category": "movement",
+      "shift": "none",
+      "description": "Left arm in"
+    },
+    "MOVE_Stop": {
+      "code": "0x8E",
+      "category": "movement",
+      "shift": "none",
+      "description": "Stop current motion"
+    },
+    "PROG_MasterCommand": {
+      "code": "0x90",
+      "category": "programming",
+      "shift": "none",
+      "description": "Master command program (P)"
+    },
+    "PROG_Play": {
+      "code": "0x91",
+      "category": "programming",
+      "shift": "none",
+      "description": "Program play (P>>)"
+    },
+    "PROG_RightSensor": {
+      "code": "0x92",
+      "category": "programming",
+      "shift": "none",
+      "description": "Right sensor program (R>>)"
+    },
+    "PROG_LeftSensor": {
+      "code": "0x93",
+      "category": "programming",
+      "shift": "none",
+      "description": "Left sensor program (L>>)"
+    },
+    "PROG_SonicSensor": {
+      "code": "0x94",
+      "category": "programming",
+      "shift": "none",
+      "description": "Sonic sensor program (S>>)"
+    },
+    "PLAY_QuietExecute": {
+      "code": "0x98",
+      "category": "play",
+      "shift": "undocumented",
+      "description": "Quietly execute main program without subroutines"
+    },
+    "PLAY_QuietExecuteWithSubroutines": {
+      "code": "0x9A",
+      "category": "play",
+      "shift": "undocumented",
+      "description": "Quietly execute main program including subroutines"
+    },
+    "MOVE_RightTurnStep": {
+      "code": "0xA0",
+      "category": "movement",
+      "shift": "green",
+      "description": "Right turn step"
+    },
+    "MOVE_RightHandThump": {
+      "code": "0xA1",
+      "category": "movement",
+      "shift": "green",
+      "description": "Right hand thump"
+    },
+    "MOVE_RightHandThrow": {
+      "code": "0xA2",
+      "category": "movement",
+      "shift": "green",
+      "description": "Right hand throw"
+    },
+    "CONTROL_Sleep": {
+      "code": "0xA3",
+      "category": "control",
+      "shift": "green",
+      "description": "Enter sleep mode"
+    },
+    "MOVE_RightHandPickup": {
+      "code": "0xA4",
+      "category": "movement",
+      "shift": "green",
+      "description": "Right hand pickup"
+    },
+    "MOVE_LeanBackward": {
+      "code": "0xA5",
+      "category": "movement",
+      "shift": "green",
+      "description": "Lean backward"
+    },
+    "MOVE_ForwardStep": {
+      "code": "0xA6",
+      "category": "movement",
+      "shift": "green",
+      "description": "Single forward step"
+    },
+    "MOVE_BackwardStep": {
+      "code": "0xA7",
+      "category": "movement",
+      "shift": "green",
+      "description": "Single backward step"
+    },
+    "MOVE_LeftTurnStep": {
+      "code": "0xA8",
+      "category": "movement",
+      "shift": "green",
+      "description": "Left turn step"
+    },
+    "MOVE_LeftHandThump": {
+      "code": "0xA9",
+      "category": "movement",
+      "shift": "green",
+      "description": "Left hand thump"
+    },
+    "MOVE_LeftHandThrow": {
+      "code": "0xAA",
+      "category": "movement",
+      "shift": "green",
+      "description": "Left hand throw"
+    },
+    "CONTROL_Listen": {
+      "code": "0xAB",
+      "category": "control",
+      "shift": "green",
+      "description": "Listen mode"
+    },
+    "MOVE_LeftHandPickup": {
+      "code": "0xAC",
+      "category": "movement",
+      "shift": "green",
+      "description": "Left hand pickup"
+    },
+    "MOVE_LeanForward": {
+      "code": "0xAD",
+      "category": "movement",
+      "shift": "green",
+      "description": "Lean forward"
+    },
+    "CONTROL_Reset": {
+      "code": "0xAE",
+      "category": "control",
+      "shift": "green",
+      "description": "Reset to neutral stance"
+    },
+    "PLAY_Execute": {
+      "code": "0xB0",
+      "category": "play",
+      "shift": "green",
+      "description": "Execute master command program"
+    },
+    "CONTROL_WakeUp": {
+      "code": "0xB1",
+      "category": "control",
+      "shift": "green",
+      "description": "Wake up from sleep"
+    },
+    "PLAY_RightSensor": {
+      "code": "0xB2",
+      "category": "play",
+      "shift": "green",
+      "description": "Execute right sensor program"
+    },
+    "PLAY_LeftSensor": {
+      "code": "0xB3",
+      "category": "play",
+      "shift": "green",
+      "description": "Execute left sensor program"
+    },
+    "PLAY_SonicSensor": {
+      "code": "0xB4",
+      "category": "play",
+      "shift": "green",
+      "description": "Execute sonic sensor program"
+    },
+    "MOVE_RightHandStrike3": {
+      "code": "0xC0",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Right hand strike 3"
+    },
+    "MOVE_RightHandSweep": {
+      "code": "0xC1",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Right hand sweep"
+    },
+    "MOVE_Burp": {
+      "code": "0xC2",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Burp"
+    },
+    "MOVE_RightHandStrike2": {
+      "code": "0xC3",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Right hand strike 2"
+    },
+    "MOVE_High5": {
+      "code": "0xC4",
+      "category": "movement",
+      "shift": "orange",
+      "description": "High 5"
+    },
+    "MOVE_RightHandStrike1": {
+      "code": "0xC5",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Right hand strike 1"
+    },
+    "MOVE_Bulldozer": {
+      "code": "0xC6",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Bulldozer"
+    },
+    "MOVE_Oops": {
+      "code": "0xC7",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Oops (fart)"
+    },
+    "MOVE_LeftHandStrike3": {
+      "code": "0xC8",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Left hand strike 3"
+    },
+    "MOVE_LeftHandSweep": {
+      "code": "0xC9",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Left hand sweep"
+    },
+    "MOVE_Whistle": {
+      "code": "0xCA",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Whistle"
+    },
+    "MOVE_LeftHandStrike2": {
+      "code": "0xCB",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Left hand strike 2"
+    },
+    "MOVE_Talkback": {
+      "code": "0xCC",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Talkback"
+    },
+    "MOVE_LeftHandStrike1": {
+      "code": "0xCD",
+      "category": "movement",
+      "shift": "orange",
+      "description": "Left hand strike 1"
+    },
+    "PLAY_Roar": {
+      "code": "0xCE",
+      "category": "play",
+      "shift": "orange",
+      "description": "Roar"
+    },
+    "PLAY_AllDemo": {
+      "code": "0xD0",
+      "category": "play",
+      "shift": "orange",
+      "description": "Play all demos"
+    },
+    "CONTROL_PowerOff": {
+      "code": "0xD1",
+      "category": "control",
+      "shift": "orange",
+      "description": "Power off"
+    },
+    "PLAY_Demo1": {
+      "code": "0xD2",
+      "category": "play",
+      "shift": "orange",
+      "description": "Demo 1 (karate skits)"
+    },
+    "PLAY_Demo2": {
+      "code": "0xD3",
+      "category": "play",
+      "shift": "orange",
+      "description": "Demo 2 (rude skits)"
+    },
+    "PLAY_Dance": {
+      "code": "0xD4",
+      "category": "play",
+      "shift": "orange",
+      "description": "Dance demo"
+    },
+    "PLAY_KarateChop": {
+      "code": "0xD6",
+      "category": "play",
+      "shift": "undocumented",
+      "description": "Karate chop"
+    },
+    "CONTROL_NoOp": {
+      "code": "0xEF",
+      "category": "control",
+      "shift": "undocumented",
+      "description": "No-op (keep-alive)"
+    },
+    "PLAY_FeetShuffle": {
+      "code": "0xF6",
+      "category": "play",
+      "shift": "undocumented",
+      "description": "Feet shuffle"
+    },
+    "CONTROL_NoOpAlt": {
+      "code": "0xFB",
+      "category": "control",
+      "shift": "undocumented",
+      "description": "Alternate no-op documented by AiboHack"
+    },
+    "PLAY_RaiseArmThrow": {
+      "code": "0xFC",
+      "category": "play",
+      "shift": "undocumented",
+      "description": "Raise arm throw"
+    }
+  },
+  "aliases": {
+    "MOVE_RightHandStrike": "MOVE_RightHandStrike3"
+  }
+}

@@ -1,21 +1,44 @@
 # Robosapien
 
-This is the IR interfacing code that was branched from Carl Monk (@ForToffee). Thanks to him for the original code.
+Modernising a stock **WowWee Robosapien v1** without reworking its mechanical kinematics.
 
-## Introduction
+The target architecture mounts a **Samsung Galaxy A53 5G** as the robot's brain (camera, audio, Wi-Fi, vision, behaviours), bridged over **BLE** to a tiny **ESP32** wired directly into the Robosapien's internal `IR-OUT` baseband line, powered by rechargeable foot battery packs with vision-guided automatic docking.
 
-Essentially this is a web server that interfaces directly with a Robosapien v1 using the IR codes. The web server uses flask to present a POST method for a consumer to interact with.
+Originally forked from Carl Monk's (`@ForToffee`) Raspberry Pi wire-tap project.
 
-## Getting Started
+## Repository Structure
 
-```bash
-pip install -r requirements.txt
+```text
+.
+├── protocol/           # Canonical Robosapien v1 IR command table & timing (commands.json)
+├── bridge/
+│   ├── esp32/          # Target ESP32 BLE GATT + RMT baseband wire-tap bridge
+│   └── pi-legacy/      # Cleaned-up legacy Raspberry Pi (pigpio + Flask) bench fallback
+├── brain/              # Android (Samsung Galaxy A53 5G) control, vision, audio & docking logic
+├── model/              # 3D model survey, caliper measurements, CAD sources & STL exports
+├── hardware/           # BOM, wiring and electrical notes
+├── docs/               # System architecture, ADRs, hardware design guides & roadmap
+└── tests/              # Automated protocol & legacy bridge unit tests
 ```
 
+## Key Docs
+
+- [System Architecture & ADRs](docs/architecture.md)
+- [Direct IR Wire Tap (`IR-OUT`)](docs/hardware/wire-tap.md)
+- [Power, Battery Replacement, and Foot Ballast](docs/hardware/power-and-ballast.md)
+- [Automatic Recharging & Docking](docs/hardware/docking.md)
+- [3D Model Survey & CAD Plan](model/README.md)
+- [Physical Measurements Sheet](model/measurements.md)
+- [Build Roadmap](docs/roadmap.md)
+
+## Running Tests
+
 ```bash
-python server.py
+python3 -m unittest discover -s tests -v
 ```
 
-## Contributions
+To also run the Flask API tests for `bridge/pi-legacy`:
 
-Thank you, I appreciate you.
+```bash
+uv run --with flask python3 -m unittest discover -s tests -v
+```
