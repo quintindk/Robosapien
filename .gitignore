@@ -38,6 +38,7 @@ model/scans/*.zip
 model/scans/*.ply
 model/scans/*.obj
 model/scans/*.mtl
+model/scans/*.stl
 model/scans/*.jpg
 model/scans/*.png
 model/scans/*.blend
