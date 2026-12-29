@@ -40,6 +40,8 @@ model/scans/*.obj
 model/scans/*.mtl
 model/scans/*.jpg
 model/scans/*.png
+model/scans/*.blend
+model/scans/*.glb
 
 # OS / Editor
 .DS_Store
