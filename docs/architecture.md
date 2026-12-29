@@ -72,3 +72,13 @@ Modernise a stock WowWee Robosapien v1 without modifying its mechanical kinemati
 
 - **Decision**: Maintain counterweight mass in the feet when replacing the 4× D-cell batteries, and avoid consumer USB power banks that brown out on pass-through charging or shut off under low idle load.
 - **Why**: The Robosapien v1's open-loop bipedal gait relies on low centre of gravity from the foot batteries. Adding a `189 g` phone to the torso while removing ~550–600 g from the feet will make it unstable. See [docs/hardware/power-and-ballast.md](hardware/power-and-ballast.md).
+
+### ADR-005: Headless Torso with 3D-Printed Portrait Screen-Forward Front Fascia
+
+- **Decision**: Remove the stock head (and its unused IR receiver board) and replace the front torso chest panel with a custom 3D-printed structural fascia holding the Samsung Galaxy A53 5G in **portrait orientation with the 6.5" AMOLED screen and 32 MP front camera facing forward (`+Y`)**.
+- **Why**:
+  - Sheds top-heavy mass from the stock head and recesses the `189 g` handset closer to the torso's vertical centreline, cutting forward pitch torque during walking.
+  - Eliminates vertical head-collar conflict with the `159.6 mm` phone and routes the bottom USB-C charge lead internally.
+  - Unplugging the head IR receiver prevents `IR-OUT` contention with the ESP32-C3 SuperMini.
+  - Turns the front fascia into an animated robot face and live telemetry display while keeping forward vision via the `32 MP` front camera.
+- **Prerequisite**: Measure internal rear-shell screw bosses and shoulder gearbox clamping saddles with digital calipers after opening the torso clamshell before printing the full replacement fascia.

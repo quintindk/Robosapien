@@ -2,15 +2,20 @@ FeatureScript 3149;
 import(path : "onshape/std/common.fs", version : "3149.0");
 
 /**
- * Robosapien v1 — Samsung Galaxy A53 5G Parametric Portrait Chest Cradle & Reference Envelopes
+ * Robosapien v1 — Samsung Galaxy A53 5G Parametric Portrait Cradle & Reference Envelopes
  *
  * Synced to Onshape Document 94f3f5221a9bf8c89b74fa8d / Workspace 34b4fdd4b39ee93d6a03237c
  * Feature Studio: "Robosapien A53 Chest Cradle" (eid: dddfdeb77d3088bfaed0d49f)
  *
- * Coordinate convention (standing robot):
- *   X: Left (-X) / Right (+X), centred at 0
- *   Y: Torso/Chest (-Y) -> Forward (+Y, rear camera facing forward)
- *   Z: Waist (-Z) -> Head Collar (+Z), Z = 0 at phone pocket bottom interior plane
+ * Orientation: PORTRAIT, 6.5" AMOLED SCREEN FACING FORWARD (+Y) for animated robot face/UI
+ *              + 32 MP front selfie camera facing forward (+Y).
+ *              Planned for headless Robosapien with 3D-printed replacement front chest fascia.
+ *
+ * Coordinate convention (standing robot, viewed from front):
+ *   X: Robot Left (-X) / Robot Right (+X), centred at 0
+ *      (Power & Volume buttons sit on +X right edge when screen faces +Y)
+ *   Y: Torso/Chest (-Y) -> Forward (+Y, screen & front camera facing forward)
+ *   Z: Waist (-Z) -> Top of Torso (+Z), Z = 0 at phone pocket bottom interior plane
  *
  * Defaults match model/cad/variables.json ([REF] / [PHOTO_EST] / [TBD]).
  * Update inputs with [BENCH] digital caliper values before printing final tight-fit parts.
@@ -45,7 +50,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
         annotation { "Name" : "Phone corner radius [TBD]" }
         isLength(definition.phoneCornerRadius, CORNER_R_BOUNDS);
 
-        annotation { "Name" : "Camera island protrusion [TBD]" }
+        annotation { "Name" : "Rear camera island protrusion [TBD]" }
         isLength(definition.cameraBumpThickness, CAM_BUMP_BOUNDS);
 
         annotation { "Name" : "Bottom right-angle USB-C clearance [TBD]" }
@@ -57,13 +62,13 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
         annotation { "Name" : "Cradle wall thickness" }
         isLength(definition.wallThickness, WALL_BOUNDS);
 
-        annotation { "Name" : "Front retaining rail width" }
+        annotation { "Name" : "Front bezel rail width" }
         isLength(definition.frontLipWidth, LIP_BOUNDS);
 
-        annotation { "Name" : "Rear chest stand-off depth" }
+        annotation { "Name" : "Rear mounting stand-off depth" }
         isLength(definition.mountStandoff, STANDOFF_BOUNDS);
 
-        annotation { "Name" : "Include printable chest cradle", "Default" : true }
+        annotation { "Name" : "Include printable portrait cradle", "Default" : true }
         definition.buildCradle is boolean;
 
         annotation { "Name" : "Show phone + ESP32 reference envelopes", "Default" : true }
@@ -77,7 +82,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             annotation { "Name" : "Provisional chest width [PHOTO_EST 140 mm]" }
             isLength(definition.chestWidthEst, CHEST_W_BOUNDS);
 
-            annotation { "Name" : "Collar-to-waist height [TBD 150 mm]" }
+            annotation { "Name" : "Torso front height [TBD 150 mm]" }
             isLength(definition.collarToWaistEst, CHEST_H_BOUNDS);
         }
     }
@@ -94,7 +99,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
         const inW = pW + 2 * clr;
         const inT = pT + 2 * clr;
         const outW = inW + 2 * wall;
-        const outH = pH * 0.92; // Top 8% exposed for easy grip/slide-out
+        const outH = pH * 0.92; // Top 8% open for easy slide-in and zero front-camera/earpiece obstruction
         const frontY = inT + wall;
 
         if (definition.buildCradle)
@@ -106,10 +111,10 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             });
             const cradleBody = qCreatedBy(id + "cradleOuter", EntityType.BODY);
 
-            // 2. Rear chest mounting stand-off pad (central rib for straps + 4x M3 bolts)
+            // 2. Lower rear mounting stand-off pad (sits below rear camera island pocket for clean clearance)
             const padW = min(outW - 8 * millimeter, 64 * millimeter);
-            const padH = min(outH - 20 * millimeter, 100 * millimeter);
-            const padZ0 = (outH - padH) / 2;
+            const padH = min(outH - 54 * millimeter, 92 * millimeter);
+            const padZ0 = 16 * millimeter;
             fCuboid(context, id + "mountPad", {
                 "corner1" : vector(-padW / 2, -(wall + standoff), padZ0),
                 "corner2" : vector(padW / 2, 0 * millimeter, padZ0 + padH)
@@ -130,7 +135,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             });
             cutTools = append(cutTools, qCreatedBy(id + "cutPocket", EntityType.BODY));
 
-            // 3b. Open front (+Y) viewing window so rear main + 123 deg ultra-wide cameras have 0% occlusion
+            // 3b. Open front (+Y) AMOLED screen & 32 MP selfie camera window
             const winHalfW = max(inW / 2 - lip, 10 * millimeter);
             fCuboid(context, id + "cutFrontWindow", {
                 "corner1" : vector(-winHalfW, inT - 1 * millimeter, lip),
@@ -138,7 +143,15 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             });
             cutTools = append(cutTools, qCreatedBy(id + "cutFrontWindow", EntityType.BODY));
 
-            // 3c. Bottom USB-C plug & cable pass-through channel (centred, backplate intact behind Y=0)
+            // 3c. Backplate rear-camera-island relief cutout (+X, +Z when screen faces +Y)
+            // Lets the phone back sit flush against Y=0 without the rear camera bump kicking it forward
+            fCuboid(context, id + "cutRearCamPocket", {
+                "corner1" : vector(pW / 2 - 29 * millimeter, -wall - 2 * millimeter, pH - 44 * millimeter),
+                "corner2" : vector(pW / 2 - 3 * millimeter, 1 * millimeter, outH + 5 * millimeter)
+            });
+            cutTools = append(cutTools, qCreatedBy(id + "cutRearCamPocket", EntityType.BODY));
+
+            // 3d. Bottom USB-C plug & cable pass-through channel (centred, backplate intact behind Y=0)
             const usbcSlotW = 24 * millimeter;
             fCuboid(context, id + "cutUsbc", {
                 "corner1" : vector(-usbcSlotW / 2, 0 * millimeter, -wall - 5 * millimeter),
@@ -146,16 +159,16 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             });
             cutTools = append(cutTools, qCreatedBy(id + "cutUsbc", EntityType.BODY));
 
-            // 3d. Left-edge (-X) Power + Volume rocker window (leaves front retaining rail intact, no thin sliver)
+            // 3e. Right-edge (+X) Power + Volume rocker window (screen faces +Y -> buttons sit on +X edge)
             fCuboid(context, id + "cutButtons", {
-                "corner1" : vector(-outW / 2 - 5 * millimeter, 0.5 * millimeter, pH * 0.52),
-                "corner2" : vector(-inW / 2 + 1 * millimeter, inT - 0.5 * millimeter, pH * 0.88)
+                "corner1" : vector(inW / 2 - 1 * millimeter, 0.5 * millimeter, pH * 0.52),
+                "corner2" : vector(outW / 2 + 5 * millimeter, inT - 0.5 * millimeter, pH * 0.88)
             });
             cutTools = append(cutTools, qCreatedBy(id + "cutButtons", EntityType.BODY));
 
-            // 3e. 4x M3 clearance mounting holes (40 x 60 mm pattern on rear mounting pad)
+            // 3f. 4x M3 clearance mounting holes (40 x 52 mm pattern on rear mounting pad)
             const bx = min(padW / 2 - 8 * millimeter, 20 * millimeter);
-            const bz = min(padH / 2 - 10 * millimeter, 30 * millimeter);
+            const bz = min(padH / 2 - 14 * millimeter, 26 * millimeter);
             const padMidZ = padZ0 + padH / 2;
             const holeOffsets = [
                 vector(-bx, 0 * millimeter, padMidZ - bz),
@@ -175,7 +188,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
                 cutTools = append(cutTools, qCreatedBy(hId, EntityType.BODY));
             }
 
-            // 3f. Backplate thermal / screen relief window strictly inside the M3 bolt pattern (7 mm solid margin)
+            // 3g. Backplate thermal vent strictly inside the M3 bolt pattern (7 mm solid margin)
             const ventHalfW = max(bx - 7 * millimeter, 8 * millimeter);
             const ventHalfH = max(bz - 7 * millimeter, 10 * millimeter);
             fCuboid(context, id + "cutBackVent", {
@@ -184,7 +197,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             });
             cutTools = append(cutTools, qCreatedBy(id + "cutBackVent", EntityType.BODY));
 
-            // 3g. Two horizontal Velcro / zip-tie strap channels through rear stand-off (non-destructive trial mount)
+            // 3h. Two horizontal Velcro / zip-tie strap channels through rear stand-off (non-destructive trial mount)
             const strapZ = [padZ0 + 8 * millimeter, padZ0 + padH - 8 * millimeter];
             for (var i = 0; i < size(strapZ); i += 1)
             {
@@ -205,7 +218,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             setProperty(context, {
                 "entities" : cradleBody,
                 "propertyType" : PropertyType.NAME,
-                "value" : "A53 Portrait Chest Cradle"
+                "value" : "A53 Portrait Cradle (Screen Forward)"
             });
             setProperty(context, {
                 "entities" : cradleBody,
@@ -216,14 +229,13 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
 
         if (definition.showPayloadRefs)
         {
-            // Reference 1: Samsung Galaxy A53 5G body + top-left forward-facing rear camera island
+            // Reference 1: Samsung Galaxy A53 5G (screen + 32 MP punch-hole camera on +Y; rear camera bump on -Y)
             fCuboid(context, id + "refPhone", {
                 "corner1" : vector(-pW / 2, clr, 0 * millimeter),
                 "corner2" : vector(pW / 2, clr + pT, pH)
             });
             const phoneBody = qCreatedBy(id + "refPhone", EntityType.BODY);
 
-            // Round the 4 phone corners along the thickness (Y) axis if radius > 0
             if (definition.phoneCornerRadius > 0.5 * millimeter)
             {
                 const r = min(definition.phoneCornerRadius, pW / 2 - 1 * millimeter);
@@ -237,23 +249,34 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
                 }
             }
 
-            // Rear camera island (top-left when viewing robot from front: -X, +Z, +Y face)
+            // Rear camera island protruding backward (-Y) into backplate relief cutout (+X, +Z)
             if (definition.cameraBumpThickness > 0.1 * millimeter)
             {
-                fCuboid(context, id + "refCamIsland", {
-                    "corner1" : vector(-pW / 2 + 5 * millimeter, clr + pT, pH - 42 * millimeter),
-                    "corner2" : vector(-pW / 2 + 27 * millimeter, clr + pT + definition.cameraBumpThickness, pH - 6 * millimeter)
+                fCuboid(context, id + "refRearCam", {
+                    "corner1" : vector(pW / 2 - 27 * millimeter, clr - definition.cameraBumpThickness, pH - 42 * millimeter),
+                    "corner2" : vector(pW / 2 - 5 * millimeter, clr, pH - 6 * millimeter)
                 });
                 opBoolean(context, id + "unionPhoneCam", {
-                    "tools" : qUnion([phoneBody, qCreatedBy(id + "refCamIsland", EntityType.BODY)]),
+                    "tools" : qUnion([phoneBody, qCreatedBy(id + "refRearCam", EntityType.BODY)]),
                     "operationType" : BooleanOperationType.UNION
                 });
             }
 
+            // Front 32 MP punch-hole camera marker on +Y face (top-centre)
+            fCylinder(context, id + "refFrontCam", {
+                "bottomCenter" : vector(0 * millimeter, clr + pT, pH - 7 * millimeter),
+                "topCenter" : vector(0 * millimeter, clr + pT + 0.6 * millimeter, pH - 7 * millimeter),
+                "radius" : 2.5 * millimeter
+            });
+            opBoolean(context, id + "unionFrontCam", {
+                "tools" : qUnion([phoneBody, qCreatedBy(id + "refFrontCam", EntityType.BODY)]),
+                "operationType" : BooleanOperationType.UNION
+            });
+
             setProperty(context, {
                 "entities" : phoneBody,
                 "propertyType" : PropertyType.NAME,
-                "value" : "REF: Galaxy A53 5G (159.6x74.8x8.1)"
+                "value" : "REF: Galaxy A53 5G (Screen +Y)"
             });
             setProperty(context, {
                 "entities" : phoneBody,
@@ -278,7 +301,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
                 "value" : color(0.95, 0.42, 0.10, 0.55)
             });
 
-            // Reference 3: ESP32-C3 SuperMini (22.5 x 18 x 6 mm) inside torso behind lower chest mount
+            // Reference 3: ESP32-C3 SuperMini (22.5 x 18 x 6 mm) inside torso cavity
             fCuboid(context, id + "refEsp32", {
                 "corner1" : vector(-9 * millimeter, -(wall + standoff + 8 * millimeter), 10 * millimeter),
                 "corner2" : vector(9 * millimeter, -(wall + standoff + 2 * millimeter), 32.5 * millimeter)
@@ -298,7 +321,6 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
 
         if (definition.showChestRef)
         {
-            // Provisional Robosapien torso chest envelope behind mount pad (for visual width/height check)
             const cW = definition.chestWidthEst;
             const cH = definition.collarToWaistEst;
             const torsoBackY = -(wall + standoff + 65 * millimeter);
@@ -311,7 +333,7 @@ export const robosapienA53Cradle = defineFeature(function(context is Context, id
             setProperty(context, {
                 "entities" : chestBody,
                 "propertyType" : PropertyType.NAME,
-                "value" : "REF: Provisional Chest Envelope [PHOTO_EST]"
+                "value" : "REF: Provisional Torso Envelope [PHOTO_EST]"
             });
             setProperty(context, {
                 "entities" : chestBody,

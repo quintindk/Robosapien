@@ -9,14 +9,14 @@
   - Initial Part Studio (`eid`): `c07f1b72be769ef00edefe6f`
   - Feature Studio **`Robosapien A53 Chest Cradle`** (`eid`): `dddfdeb77d3088bfaed0d49f` (mirrored in [`robosapien_a53_cradle.fs`](robosapien_a53_cradle.fs))
 
-## Architecture Evolution: Headless + 3D-Printed Replacement Front Shell
+## Architecture Decision: Headless + 3D-Printed Portrait Screen-Forward Front Shell
 
-Instead of strapping a cradle outside the stock curved chest shell, removing the stock head (which only houses the IR receiver we are bypassing) and replacing or recessing the front torso panel gives major mechanical wins:
-
-- **Lower, tighter centre of gravity**: Drops dead mass from the top of the robot and recesses the `189 g` Galaxy A53 closer to the torso's vertical axis, reducing forward pitch torque during walking.
-- **Zero head-collar vertical conflict**: Removes the `159.6 mm` collar-to-waist squeeze and lets the USB-C charging cable route straight inside the torso cavity.
-- **Cleaner `IR-OUT` tap**: Unplugging the stock head IR sensor eliminates any line contention with the ESP32-C3 SuperMini.
-- **Non-negotiable teardown check first**: The stock front torso clamshell may clamp the shoulder gearboxes, waist motor mount, and rear-shell screw bosses. Open the back shell and caliper-measure every structural boss and shoulder saddle before designing the full bolt-on replacement shell.
+- **Selected phone orientation**: **Portrait, 6.5" AMOLED screen facing forward (`+Y`)** — gives the robot an expressive animated face/status display and forward-facing `32 MP` selfie camera while routing USB-C internally.
+- **Mechanical cradle adjustments** (live in `Robosapien A53 Chest Cradle`):
+  - Right-edge (`+X`) Power & Volume button relief window.
+  - Upper-right (`+X, +Z`) backplate cutout so the rear camera island drops cleanly flush without kicking the phone forward.
+  - Lowered mounting stand-off (`Z = 16–108 mm`, 4× `M3` holes + 2× strap slots) clearing the rear camera pocket by `7.6 mm`.
+- **Non-negotiable teardown check before printing the replacement front shell**: Open the back torso clamshell once the ESD mat and calipers arrive, and measure every rear-shell screw boss (`X, Z, depth`) and shoulder gearbox clamping saddle so the printed front fascia preserves torso rigidity.
 
 ## Document Tab Structure (Create Inside One Onshape Document)
 
