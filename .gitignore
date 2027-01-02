@@ -43,6 +43,12 @@ model/scans/*.jpg
 model/scans/*.png
 model/scans/*.blend
 model/scans/*.glb
+model/reference/**/*.fbx
+model/reference/**/*.zip
+model/reference/**/*.stl
+model/reference/**/*.obj
+model/reference/**/*.glb
+model/reference/**/*.blend
 
 # OS / Editor
 .DS_Store
